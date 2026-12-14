@@ -4,6 +4,7 @@ export const SITE = {
     'Michael McQuade is a software engineering leader building cloud-native infrastructure, high-performance computing platforms, and AI tooling.',
   email: 'michael@giraffesyo.io',
   image: '/images/michaelmcquade.jpg',
+  jobTitle: 'Vice President of Engineering',
   language: 'en-US',
   name: 'giraffesyo.io',
   title: 'Michael McQuade | Software Engineering Leader',

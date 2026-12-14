@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from 'react'
 import { HiChevronDown } from 'react-icons/hi2'
+import { SITE } from '../../../site.config.mjs'
 
 interface DateParts {
   month: number
@@ -42,7 +43,7 @@ const date = (year: number, month: number): DateParts => ({ month, year })
 
 const ParallelWorks: ICompany = {
   name: 'Parallel Works',
-  title: 'Director of Engineering',
+  title: SITE.jobTitle,
   imgSrc: '/images/workexperience/parallelworks.svg',
   location: 'Chicago, IL (Remote)',
   positions: [
@@ -55,20 +56,29 @@ const ParallelWorks: ICompany = {
     {
       name: 'Director of Engineering',
       startDate: date(2022, 3),
+      endDate: date(2026, 10),
       details: (
         <ul className='list-disc ml-5 text-sm text-stone-600 dark:text-zinc-400 space-y-1'>
           <li>
-            Driving all product design and engineering for ACTIVATE, a hybrid multi-cloud control
-            plane for HPC and AI workloads used by NOAA and other organizations.
-          </li>
-          <li>
-            Architecting and shipping every major platform capability, including Kubernetes
+            Architected and shipped every major platform capability, including Kubernetes
             integration, AI Gateway with LLM routing and chat/agent interfaces, workflow framework,
             multi-cloud cluster provisioning, API/SDK, and dashboard.
           </li>
           <li>
-            Recruiting, onboarding, and leading engineers. Presenting architecture decisions to
-            customers and facilitating partner discussions with AWS, Google, and Microsoft.
+            Recruited, onboarded, and led engineers. Presented architecture decisions to customers
+            and facilitated partner discussions with AWS, Google, and Microsoft.
+          </li>
+        </ul>
+      ),
+    },
+    {
+      name: SITE.jobTitle,
+      startDate: date(2026, 10),
+      details: (
+        <ul className='list-disc ml-5 text-sm text-stone-600 dark:text-zinc-400 space-y-1'>
+          <li>
+            Leading product design and engineering for ACTIVATE, a hybrid multi-cloud control plane
+            for HPC and AI workloads used by NOAA and other organizations.
           </li>
         </ul>
       ),

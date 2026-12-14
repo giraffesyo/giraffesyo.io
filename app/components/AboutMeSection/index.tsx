@@ -1,3 +1,5 @@
+import { SITE } from '../../../site.config.mjs'
+
 export default function AboutMeSection() {
   return (
     <div className='flex flex-col md:flex-row items-center gap-10 md:gap-16'>
@@ -16,9 +18,9 @@ export default function AboutMeSection() {
         </h2>
         <p className='text-stone-600 dark:text-zinc-400 leading-relaxed mb-3'>
           I'm a software engineer and engineering leader focused on cloud-native infrastructure,
-          high-performance computing, and AI tooling. As Director of Engineering at Parallel Works,
-          I lead all product design and development for ACTIVATE, a hybrid multi-cloud platform for
-          HPC and AI workloads.
+          high-performance computing, and AI tooling. As {SITE.jobTitle} at Parallel Works, I lead
+          all product design and development for ACTIVATE, a hybrid multi-cloud platform for HPC and
+          AI workloads.
         </p>
         <p className='text-stone-600 dark:text-zinc-400 leading-relaxed mb-3'>
           I work primarily with Go, TypeScript, and Kubernetes across AWS, GCP, and Azure. I'm

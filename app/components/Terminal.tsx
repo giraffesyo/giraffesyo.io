@@ -1,6 +1,7 @@
 import { FitAddon } from '@xterm/addon-fit'
 import { Terminal as XTerm } from '@xterm/xterm'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { SITE } from '../../site.config.mjs'
 import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/500.css'
 import '@xterm/xterm/css/xterm.css'
@@ -11,9 +12,11 @@ const _CYAN = '\x1b[36m'
 const _WHITE = '\x1b[37m'
 const _DIM = '\x1b[2m'
 
+const ROLE = `${SITE.jobTitle} @ Parallel Works`
+
 const COMMANDS: Record<string, string | ((args: string) => string)> = {
   whoami: 'michael.mcquade',
-  'cat role.txt': 'Director of Engineering @ Parallel Works',
+  'cat role.txt': ROLE,
   'echo $STACK': 'go typescript kubernetes',
   ls: 'role.txt   stack.json   resume.pdf',
   'cat stack.json': [
@@ -30,7 +33,7 @@ const COMMANDS: Record<string, string | ((args: string) => string)> = {
     window.open('/resume.pdf', '_blank')
     return 'Opening resume.pdf...'
   },
-  'open role.txt': 'Director of Engineering @ Parallel Works',
+  'open role.txt': ROLE,
   'open stack.json': () => {
     return COMMANDS['cat stack.json'] as string
   },
@@ -74,7 +77,7 @@ const TAB_COMMANDS = [
 
 const INITIAL_SEQUENCE = [
   { cmd: 'whoami', out: 'michael.mcquade' },
-  { cmd: 'cat role.txt', out: 'Director of Engineering @ Parallel Works' },
+  { cmd: 'cat role.txt', out: ROLE },
   { cmd: 'echo $STACK', out: 'go typescript kubernetes' },
 ]
 
@@ -480,7 +483,7 @@ export default function Terminal() {
               <p className='text-stone-300 dark:text-zinc-700'>──────────────────────</p>
               <p>
                 <span className='text-accent'>Role</span>
-                <span className='text-stone-400 dark:text-zinc-500'>: Director of Engineering</span>
+                <span className='text-stone-400 dark:text-zinc-500'>: {SITE.jobTitle}</span>
               </p>
               <p>
                 <span className='text-accent'>Company</span>

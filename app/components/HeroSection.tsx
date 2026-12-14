@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { SITE } from '../../site.config.mjs'
 
 const Terminal = lazy(() => import('./Terminal'))
 
@@ -89,8 +90,8 @@ export default function HeroSection() {
               }`}
               style={{ transitionDelay: '0.45s' }}
             >
-              Director of Engineering at Parallel Works, leading all product design and engineering
-              for the ACTIVATE hybrid multi-cloud platform for HPC and AI workloads.
+              {SITE.jobTitle} at Parallel Works, leading all product design and engineering for the
+              ACTIVATE hybrid multi-cloud platform for HPC and AI workloads.
             </p>
 
             <div

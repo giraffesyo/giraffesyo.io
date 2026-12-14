@@ -38,7 +38,7 @@ function defaultStructuredData(pathname: string, title: string, description: str
         '@type': 'Person',
         email: `mailto:${SITE.email}`,
         image: absoluteUrl(SITE.image),
-        jobTitle: 'Director of Engineering',
+        jobTitle: SITE.jobTitle,
         name: SITE.author,
         sameAs: [
           'https://github.com/giraffesyo',

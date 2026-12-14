@@ -89,7 +89,7 @@ function structuredData(metadata) {
         '@type': 'Person',
         email: `mailto:${SITE.email}`,
         image: imageUrl(SITE.image),
-        jobTitle: 'Director of Engineering',
+        jobTitle: SITE.jobTitle,
         name: SITE.author,
         sameAs: [
           'https://github.com/giraffesyo',
